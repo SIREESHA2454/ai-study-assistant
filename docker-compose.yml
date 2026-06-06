@@ -1,0 +1,28 @@
+# docker-compose.yml
+
+
+services:
+  postgres:
+    # pgvector/pgvector is PostgreSQL with the vector extension pre-installed
+    # This is what enables AI similarity search in your database
+    image: pgvector/pgvector:pg16
+
+    container_name: studyassistant-db
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: studyassistant
+
+    ports:
+      - "5432:5432"   # host:container — access DB on localhost:5432
+
+    volumes:
+      # This saves your database data even if the container is stopped.
+      # Without this, all data is lost when container restarts.
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: unless-stopped  # auto-restart if it crashes
+
+volumes:
+  postgres_data:  # named volume managed by Docker
